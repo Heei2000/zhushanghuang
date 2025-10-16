@@ -134,5 +134,44 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.addEventListener('scroll', updateScrollProgress);
 
+    // 图片放大功能
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const closeModal = document.querySelector('.close-modal');
+    
+    // 为所有产品图片添加点击事件
+    const productImages = document.querySelectorAll('.product-image img');
+    productImages.forEach(img => {
+        img.addEventListener('click', function() {
+            modal.classList.add('active');
+            modalImage.src = this.src;
+            modalImage.alt = this.alt;
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        });
+    });
+    
+    // 关闭模态框
+    function closeImageModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto'; // 恢复滚动
+    }
+    
+    // 点击关闭按钮
+    closeModal.addEventListener('click', closeImageModal);
+    
+    // 点击背景关闭
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeImageModal();
+        }
+    });
+    
+    // ESC键关闭
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeImageModal();
+        }
+    });
+
     console.log('天津柱上煌工作室产品展示页面已加载完成');
 });
